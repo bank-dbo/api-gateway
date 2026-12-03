@@ -72,6 +72,6 @@ public class RouteSecurityConfig {
                         "/api/v1/profiles/me/audit")
                 .hasAuthority("SCOPE_profile.read")
 
-                .anyExchange().authenticated();
+                .anyExchange().denyAll();
     }
 }

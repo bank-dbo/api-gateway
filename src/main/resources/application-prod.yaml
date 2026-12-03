@@ -1,0 +1,21 @@
+server:
+  forward-headers-strategy: framework
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: customer-profile-service
+              uri: ${CUSTOMER_PROFILE_SERVICE_URL}
+              predicates:
+                - Path=/api/v1/profiles/**
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AUTHORIZATION_SERVER_ISSUER_URI}
+          audiences:
+            - ${JWT_AUDIENCE}

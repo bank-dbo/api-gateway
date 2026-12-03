@@ -1,0 +1,21 @@
+server:
+  forward-headers-strategy: framework
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: customer-profile-service
+              uri: ${CUSTOMER_PROFILE_SERVICE_URL:http://localhost:8281}
+              predicates:
+                - Path=/api/v1/profiles/**
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AUTHORIZATION_SERVER_ISSUER_URI:http://localhost:9000}
+          audiences:
+            - ${JWT_AUDIENCE:bank-api}
