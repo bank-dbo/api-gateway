@@ -33,6 +33,10 @@ public class RouteSecurityConfig {
                         "/api/v1/profiles/me/contacts")
                 .hasAuthority("SCOPE_contacts.write")
 
+                .pathMatchers(HttpMethod.POST,
+                        "/api/v1/profiles/me/contacts/*/change-requests")
+                .hasAuthority("SCOPE_contacts.write")
+
                 .pathMatchers(HttpMethod.PUT,
                         "/api/v1/profiles/me/contacts/*")
                 .hasAuthority("SCOPE_contacts.write")
