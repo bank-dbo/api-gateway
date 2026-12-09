@@ -25,22 +25,24 @@ public class RouteTracingGlobalFilter implements GlobalFilter, Ordered {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        Route route = exchange.getAttribute(ServerWebExchangeUtils.GATEWAY_ROUTE_ATTR);
+        return Mono.defer(() -> {
+            Route route = exchange.getAttribute(ServerWebExchangeUtils.GATEWAY_ROUTE_ATTR);
 
-        if (route != null) {
-            Object routeTemplateValue = route.getMetadata().get(OBSERVABILITY_ROUTE_METADATA_KEY);
-            Span currentSpan = tracer.currentSpan();
+            if (route != null) {
+                Object routeTemplateValue = route.getMetadata().get(OBSERVABILITY_ROUTE_METADATA_KEY);
+                Span currentSpan = tracer.currentSpan();
 
-            if (routeTemplateValue instanceof String routeTemplate && currentSpan != null) {
-                HttpMethod method = exchange.getRequest().getMethod();
-                String methodName = method != null ? method.name() : "HTTP";
+                if (routeTemplateValue instanceof String routeTemplate && currentSpan != null) {
+                    HttpMethod method = exchange.getRequest().getMethod();
+                    String methodName = method != null ? method.name() : "HTTP";
 
-                currentSpan.name(methodName + " " + routeTemplate)
-                        .tag("http.route", routeTemplate);
+                    currentSpan.name(methodName + " " + routeTemplate)
+                            .tag("http.route", routeTemplate);
+                }
             }
-        }
 
-        return chain.filter(exchange);
+            return chain.filter(exchange);
+        });
     }
 
     @Override
