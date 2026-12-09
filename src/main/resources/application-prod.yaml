@@ -11,6 +11,8 @@ spring:
               uri: ${CUSTOMER_PROFILE_SERVICE_URL}
               predicates:
                 - Path=/api/v1/profiles/**
+              metadata:
+                observability-route: /api/v1/profiles/**
 
   security:
     oauth2:
