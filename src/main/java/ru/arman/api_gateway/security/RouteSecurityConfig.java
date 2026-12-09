@@ -11,6 +11,13 @@ public class RouteSecurityConfig {
             ServerHttpSecurity.AuthorizeExchangeSpec exchange
     ) {
         exchange
+                // Публичные Actuator endpoints для внутреннего мониторинга
+                .pathMatchers(
+                        "/actuator/health",
+                        "/actuator/health/**",
+                        "/actuator/prometheus"
+                ).permitAll()
+
                 // Профиль
                 .pathMatchers(HttpMethod.GET,
                         "/api/v1/profiles/me")
@@ -70,17 +77,10 @@ public class RouteSecurityConfig {
                         "/api/v1/profiles/me/addresses/*")
                 .hasAuthority("SCOPE_addresses.delete")
 
-
                 // Аудит
                 .pathMatchers(HttpMethod.GET,
                         "/api/v1/profiles/me/audit")
                 .hasAuthority("SCOPE_profile.read")
-
-                // Публичные health endpoints для мониторинга
-                .pathMatchers(
-                        "/actuator/health",
-                        "/actuator/health/**"
-                ).permitAll()
 
                 .anyExchange().denyAll();
     }
