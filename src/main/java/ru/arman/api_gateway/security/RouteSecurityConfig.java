@@ -76,6 +76,12 @@ public class RouteSecurityConfig {
                         "/api/v1/profiles/me/audit")
                 .hasAuthority("SCOPE_profile.read")
 
+                // Публичные health endpoints для мониторинга
+                .pathMatchers(
+                        "/actuator/health",
+                        "/actuator/health/**"
+                ).permitAll()
+
                 .anyExchange().denyAll();
     }
 }
