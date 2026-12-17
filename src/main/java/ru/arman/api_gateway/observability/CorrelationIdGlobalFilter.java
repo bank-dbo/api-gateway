@@ -72,9 +72,9 @@ public class CorrelationIdGlobalFilter implements GlobalFilter, Ordered {
     ) {
         long durationMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedAt);
         HttpStatusCode status = exchange.getResponse().getStatusCode();
-        int statusCode = status != null
-                ? status.value()
-                : exception != null ? HttpStatus.INTERNAL_SERVER_ERROR.value() : HttpStatus.OK.value();
+        String statusCode = status != null
+                ? Integer.toString(status.value())
+                : exception != null ? "unresolved" : Integer.toString(HttpStatus.OK.value());
         String errorType = exception != null ? exception.getClass().getSimpleName() : "none";
         String route = resolveRoute(exchange.getRequest().getURI().getPath());
 
