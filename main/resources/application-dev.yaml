@@ -1,0 +1,29 @@
+server:
+  forward-headers-strategy: framework
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: customer-profile-service
+              uri: ${CUSTOMER_PROFILE_SERVICE_URL:http://localhost:8281}
+              predicates:
+                - Path=/api/v1/profiles/**
+              metadata:
+                observability-route: /api/v1/profiles/**
+            - id: account-balance-service
+              uri: ${ACCOUNT_BALANCE_SERVICE_URL:http://localhost:8282}
+              predicates:
+                - Path=/api/v1/accounts/**
+              metadata:
+                observability-route: /api/v1/accounts/**
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AUTHORIZATION_SERVER_ISSUER_URI:http://localhost:9000}
+          audiences:
+            - ${JWT_AUDIENCE:bank-api}
