@@ -82,6 +82,11 @@ public class RouteSecurityConfig {
                         "/api/v1/profiles/me/audit")
                 .hasAuthority("SCOPE_profile.read")
 
+                // Счета и остатки
+                .pathMatchers(HttpMethod.GET,
+                        "/api/v1/accounts/**")
+                .hasAuthority("SCOPE_account.read")
+
                 .anyExchange().denyAll();
     }
 }
