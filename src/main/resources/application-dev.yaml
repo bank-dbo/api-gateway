@@ -13,6 +13,14 @@ spring:
                 - Path=/api/v1/profiles/**
               metadata:
                 observability-route: /api/v1/profiles/**
+            - id: account-balance-service
+              uri: ${ACCOUNT_BALANCE_SERVICE_URL:http://localhost:8282}
+              predicates:
+                - Path=/api/v1/accounts/**
+              metadata:
+                observability-route: /api/v1/accounts/**
+                connect-timeout: 2000
+                response-timeout: 5000
 
   security:
     oauth2:
