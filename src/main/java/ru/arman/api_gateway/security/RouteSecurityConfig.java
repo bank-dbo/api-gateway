@@ -84,7 +84,7 @@ public class RouteSecurityConfig {
 
                 // Счета и остатки
                 .pathMatchers(HttpMethod.GET,
-                        "/api/v1/accounts/**")
+                        "/api/v1/accounts", "/api/v1/accounts/**")
                 .hasAuthority("SCOPE_account.read")
 
                 .anyExchange().denyAll();
